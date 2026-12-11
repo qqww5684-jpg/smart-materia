@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر هندسة المواد | جامعة الكوفة - Reda Mohammed</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      border-bottom: 3px solid #3b82f6;
+      color: #60a5fa;
+      font-weight: 700;
+    }
+    canvas {
+      image-rendering: -webkit-optimize-contrast;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col xl:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- University of Kufa Emblem SVG -->
+        <div class="w-12 h-12 rounded-full bg-white p-1 flex items-center justify-center shadow shrink-0">
+          <img src="data:image/jpeg;base64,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" alt="شعار جامعة الكوفة" class="w-full h-full object-contain rounded-full" />
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">مختبر هندسة المواد</h1>
+          <p class="text-xs text-slate-300">جامعة الكوفة • ترشيح المواد، الفحوصات الميكانيكية، ومختبر الحرارة • بإعداد: <span class="text-blue-400 font-bold">Reda Mohammed</span></p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap justify-center gap-3 sm:gap-5 text-xs sm:text-sm">
+        <button id="tab-selector-btn" onclick="switchTab('selector')" class="pb-1.5 tab-active transition">1. الاختيار الذكي</button>
+        <button id="tab-lab-btn" onclick="switchTab('lab')" class="pb-1.5 text-slate-300 hover:text-white transition">2. الفحوصات (UTM)</button>
+        <button id="tab-thermal-btn" onclick="switchTab('thermal')" class="pb-1.5 text-slate-300 hover:text-white transition flex items-center gap-1">
+          <span>3. مختبر الحرارة</span>
+          <span class="bg-orange-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">°C</span>
+        </button>
+        <button id="tab-database-btn" onclick="switchTab('database')" class="pb-1.5 text-slate-300 hover:text-white transition">4. قاعدة البيانات والمقارنة</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
+
+    <!-- ==================== SECTION 1: SMART SELECTOR ==================== -->
+    <section id="section-selector" class="space-y-8">
+      <!-- Quick Scenarios -->
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-3">سيناريوهات هندسية جاهزة للتجربة:</span>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyPreset('aerospace')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 transition">✈️ جناح طائرة (مقاومة نوعية + كلال)</button>
+          <button onclick="applyPreset('electrical')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 transition">⚡ موصل كهربائي عالي الكفاءة</button>
+          <button onclick="applyPreset('marine')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 transition">🌊 بيئة بحرية / كيميائية</button>
+          <button onclick="applyPreset('engine')" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 transition">🔥 جزء محرك / فرن حراري</button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-2">1. درجة حرارة التشغيل</label>
+          <select id="filter-temp" onchange="recommendMaterials()" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="low">اعتيادية (أقل من 100°C)</option>
+            <option value="medium">متوسطة (100°C - 300°C)</option>
+            <option value="high">عالية (300°C - 600°C)</option>
+            <option value="extreme">فائقة (أكثر من 600°C)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-2">2. الأولوية الهندسية</label>
+          <select id="filter-priority" onchange="recommendMaterials()" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="specific_strength">المقاومة النوعية (قوة + خفة وزن)</option>
+            <option value="strength">أقصى مقاومة شد مطلقة (Tensile)</option>
+            <option value="fatigue">مقاومة الكلال والاهتزاز (Fatigue)</option>
+            <option value="conductivity">التوصيلية الكهربائية العالية</option>
+            <option value="insulation">العزل الكهربائي والحراري</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-2">3. البيئة المحيطة</label>
+          <select id="filter-env" onchange="recommendMaterials()" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="indoor">داخلية / جافة</option>
+            <option value="humid">رطبة / خارجية (UV)</option>
+            <option value="corrosive">كيميائية / مياه مالحة</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-2">4. الميزانية المتاحة</label>
+          <select id="filter-budget" onchange="recommendMaterials()" class="w-full rounded-lg border-slate-300 border p-2.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="low">اقتصادية (منخفضة التكلفة)</option>
+            <option value="medium">متوسطة</option>
+            <option value="high">مفتوحة (أداء عالي أولاً)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Top 3 Results -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-800 mb-4">🏆 أفضل 3 مواد مقترحة لتطبيقك</h2>
+        <div id="recommendations-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: VIRTUAL TESTING LAB ==================== -->
+    <section id="section-lab" class="hidden space-y-6">
+      <div class="bg-slate-900 text-white p-5 rounded-xl shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-blue-400">🔬 مختبر الفحوصات الميكانيكية (Universal Testing Machine)</h2>
+          <p class="text-xs text-slate-300 mt-1">حدد أبعاد العينة ونوع الاختبار لمحاكاة سلوك المادة ورسم المنحنى الهندسي لحظياً.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-start-test" onclick="startTest()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-lg shadow transition">▶ بدء الفحص</button>
+          <button onclick="resetTest()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm rounded-lg transition">↺ إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Control Panel (4 cols) -->
+        <div class="lg:col-span-4 bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <h3 class="font-bold text-slate-800 border-b pb-2 text-sm">إعدادات العينة والاختبار</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المادة المراد فحصها:</label>
+            <select id="lab-material" onchange="updateLabSpecs()" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع الاختبار الميكانيكي:</label>
+            <select id="lab-test-type" onchange="updateLabSpecs()" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="tensile">1. فحص الشد (Tensile Test)</option>
+              <option value="compression">2. فحص الانضغاط (Compression Test)</option>
+              <option value="fatigue">3. فحص الكلال الدوري (Fatigue S-N Test)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">شكل مقطع العينة:</label>
+            <select id="lab-shape" onchange="toggleShapeInputs()" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-slate-50 outline-none">
+              <option value="cylinder">أسطوانية (Cylindrical Rod)</option>
+              <option value="rect">مستطيلة (Rectangular Bar)</option>
+            </select>
+          </div>
+
+          <!-- Cylinder Input -->
+          <div id="input-cylinder" class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">القطر D (mm):</label>
+              <input id="lab-diameter" type="number" value="10" min="2" max="50" oninput="updateLabSpecs()" class="w-full rounded border border-slate-300 p-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">الطول الأصلي L₀ (mm):</label>
+              <input id="lab-length" type="number" value="50" min="10" max="200" oninput="updateLabSpecs()" class="w-full rounded border border-slate-300 p-2 text-sm">
+            </div>
+          </div>
+
+          <!-- Rect Input -->
+          <div id="input-rect" class="hidden grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">العرض W (mm):</label>
+              <input id="lab-width" type="number" value="12" min="2" max="50" oninput="updateLabSpecs()" class="w-full rounded border border-slate-300 p-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">السمك T (mm):</label>
+              <input id="lab-thickness" type="number" value="4" min="1" max="30" oninput="updateLabSpecs()" class="w-full rounded border border-slate-300 p-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">الطول L₀ (mm):</label>
+              <input id="lab-length-rect" type="number" value="50" min="10" max="200" oninput="updateLabSpecs()" class="w-full rounded border border-slate-300 p-2 text-sm">
+            </div>
+          </div>
+
+          <!-- Fatigue Stress Input -->
+          <div id="input-fatigue-stress" class="hidden bg-amber-50 p-3 rounded-lg border border-amber-200">
+            <label class="block text-xs font-bold text-amber-900 mb-1">سعة الإجهاد الدوري المطبق (MPa):</label>
+            <input id="lab-cyclic-stress" type="number" value="250" min="10" max="1500" oninput="updateLabSpecs()" class="w-full rounded border border-amber-300 p-2 text-sm bg-white">
+            <span class="text-[11px] text-amber-700 block mt-1">كلما زاد الإجهاد الدوري، قلّ عدد الدورات حتى الكسر.</span>
+          </div>
+
+          <!-- Calculated Area Box -->
+          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="text-slate-500">مساحة المقطع العرضي (A):</span>
+              <strong id="calc-area" class="text-blue-700">78.54 mm²</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">أقصى حمل نظري متوقع:</span>
+              <strong id="calc-max-force" class="text-slate-800">44.93 kN</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Canvas: Testing Machine Animation (4 cols) -->
+        <div class="lg:col-span-4 bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center justify-between">
+          <div class="w-full flex justify-between items-center border-b pb-2 mb-2">
+            <h3 class="font-bold text-slate-800 text-sm">جهاز الفحص (UTM Simulator)</h3>
+            <span id="test-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">جاهز للفحص</span>
+          </div>
+
+          <canvas id="machineCanvas" width="300" height="330" class="border border-slate-100 rounded-lg bg-slate-900 w-full max-w-[300px]"></canvas>
+
+          <div class="grid grid-cols-3 gap-2 w-full mt-3 text-center">
+            <div class="bg-slate-900 text-emerald-400 p-2 rounded-lg">
+              <span id="readout-1-label" class="block text-[10px] text-slate-400">القوة (Force)</span>
+              <strong id="readout-1-val" class="text-sm font-mono">0.0 kN</strong>
+            </div>
+            <div class="bg-slate-900 text-amber-400 p-2 rounded-lg">
+              <span id="readout-2-label" class="block text-[10px] text-slate-400">الإجهاد (Stress)</span>
+              <strong id="readout-2-val" class="text-sm font-mono">0 MPa</strong>
+            </div>
+            <div class="bg-slate-900 text-sky-400 p-2 rounded-lg">
+              <span id="readout-3-label" class="block text-[10px] text-slate-400">الانفعال (Strain)</span>
+              <strong id="readout-3-val" class="text-sm font-mono">0.00%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Canvas: Live Engineering Curve (4 cols) -->
+        <div class="lg:col-span-4 bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div class="w-full flex justify-between items-center border-b pb-2 mb-2">
+            <h3 id="chart-title" class="font-bold text-slate-800 text-sm">منحنى الإجهاد - الانفعال (Stress-Strain)</h3>
+          </div>
+
+          <canvas id="chartCanvas" width="320" height="300" class="border border-slate-200 rounded-lg bg-white w-full"></canvas>
+
+          <div id="test-summary-box" class="mt-3 p-3 rounded-lg bg-blue-50 border border-blue-100 text-xs text-slate-700 leading-relaxed">
+            اضغط على <strong>"بدء الفحص"</strong> لمشاهدة حركة الفكين وتغير شكل العينة ورسم المنحنى الهندسي.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: THERMAL EXPOSURE LAB ==================== -->
+    <section id="section-thermal" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-orange-950 text-white p-5 rounded-xl shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border border-orange-500/20">
+        <div>
+          <h2 class="text-lg font-bold text-orange-400">🔥 مختبر تسليط الحرارة والتمدد الحراري (Thermal Exposure Lab)</h2>
+          <p class="text-xs text-slate-300 mt-1">اختبر أقصى درجة حرارة تتحملها كل مادة، واحسب التمدد الحراري (ΔL) وراقب تغير حالة العينة مع الحرارة.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-start-thermal" onclick="startThermalTest()" class="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm rounded-lg shadow transition">🔥 تسليط الحرارة</button>
+          <button onclick="resetThermalTest()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm rounded-lg transition">↺ تبريد / إعادة</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Controls (4 cols) -->
+        <div class="lg:col-span-4 bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <h3 class="font-bold text-slate-800 border-b pb-2 text-sm">إعدادات التسخين والعينة</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اختر المادة:</label>
+            <select id="thermal-material" onchange="updateThermalSpecs()" class="w-full rounded-lg border border-slate-300 p-2 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-orange-500">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <!-- Material Thermal Rating Banner -->
+          <div id="thermal-limit-card" class="p-3.5 rounded-xl bg-orange-50 border border-orange-200 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-orange-950">أقصى حرارة تشغيل آمنة:</span>
+              <span id="thermal-max-safe" class="text-base font-extrabold text-orange-600">180°C</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-600">
+              <span>معامل التمدد الحراري (α):</span>
+              <strong id="thermal-alpha-val">23.6 × 10⁻⁶ /°C</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>درجة الحرارة المستهدفة:</span>
+              <span id="thermal-target-label" class="text-orange-600 font-extrabold">250°C</span>
+            </div>
+            <input id="thermal-target-temp" type="range" min="25" max="900" step="5" value="250" oninput="updateThermalTargetLabel()" class="w-full accent-orange-600 cursor-pointer">
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>25°C</span>
+              <span>300°C</span>
+              <span>600°C</span>
+              <span>900°C</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">طول العينة الأصلي L₀ (mm):</label>
+            <input id="thermal-length" type="number" value="100" min="10" max="1000" oninput="updateThermalSpecs()" class="w-full rounded border border-slate-300 p-2 text-sm">
+          </div>
+
+          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-slate-500">درجة الحرارة الابتدائية:</span>
+              <strong class="text-slate-800">25°C</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">التمدد النظري عند الهدف (ΔL):</span>
+              <strong id="thermal-pred-delta" class="text-orange-700">+0.531 mm</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Canvas: Thermal Furnace & Expansion Visual (4 cols) -->
+        <div class="lg:col-span-4 bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center justify-between">
+          <div class="w-full flex justify-between items-center border-b pb-2 mb-2">
+            <h3 class="font-bold text-slate-800 text-sm">محاكاة التسخين والتمدد</h3>
+            <span id="thermal-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">ضمن الحدود الآمنة</span>
+          </div>
+
+          <canvas id="thermalCanvas" width="300" height="310" class="border border-slate-800 rounded-lg bg-slate-950 w-full max-w-[300px]"></canvas>
+
+          <div class="grid grid-cols-3 gap-2 w-full mt-3 text-center">
+            <div class="bg-slate-900 text-orange-400 p-2 rounded-lg">
+              <span class="block text-[10px] text-slate-400">الحرارة الحالية</span>
+              <strong id="thermal-live-temp" class="text-sm font-mono">25°C</strong>
+            </div>
+            <div class="bg-slate-900 text-amber-300 p-2 rounded-lg">
+              <span class="block text-[10px] text-slate-400">التمدد (ΔL)</span>
+              <strong id="thermal-live-delta" class="text-sm font-mono">0.000 mm</strong>
+            </div>
+            <div class="bg-slate-900 text-sky-400 p-2 rounded-lg">
+              <span class="block text-[10px] text-slate-400">نسبة التحمل</span>
+              <strong id="thermal-live-ratio" class="text-sm font-mono">14%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: All Materials Thermal Limit Reference (4 cols) -->
+        <div class="lg:col-span-4 bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-slate-800 border-b pb-2 mb-3 text-sm">🌡️ مقارنة تحمل الحرارة لجميع المواد</h3>
+            <div id="thermal-all-bars" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1 text-xs">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <div id="thermal-summary-box" class="mt-4 p-3 rounded-lg bg-orange-50 border border-orange-100 text-xs text-slate-700 leading-relaxed">
+            اختر مادة وحدد درجة الحرارة ثم اضغط <strong>"تسليط الحرارة"</strong> لمراقبة تمددها وهل تتجاوز حد التشغيل الآمن أم لا.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: DATABASE & COMPARISON ==================== -->
+    <section id="section-database" class="hidden space-y-8">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-4 justify-between">
+        <input id="search-input" oninput="renderDatabase()" type="text" placeholder="ابحث باسم المادة، التطبيق، أو الخاصية..." class="flex-1 rounded-lg border border-slate-300 p-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        <select id="category-filter" onchange="renderDatabase()" class="rounded-lg border border-slate-300 p-2.5 text-sm bg-slate-50 outline-none">
+          <option value="all">جميع التصنيفات</option>
+          <option value="معادن">معادن (Metals)</option>
+          <option value="بوليمرات">بوليمرات (Polymers)</option>
+          <option value="مواد مركبة">مواد مركبة (Composites)</option>
+        </select>
+      </div>
+
+      <!-- Comparison Box -->
+      <div id="comparison-container" class="bg-white p-6 rounded-xl shadow-sm border border-blue-200 hidden">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold text-blue-900">⚖️ جدول المقارنة المباشرة (حتى 3 مواد)</h3>
+          <button onclick="clearComparison()" class="text-xs text-red-600 hover:underline">مسح المقارنة</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="comparison-table" class="w-full text-sm text-right border-collapse">
+            <!-- Injected by JS -->
+          </table>
+        </div>
+      </div>
+
+      <!-- All Materials Grid -->
+      <div id="database-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Rights -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-5 px-4 text-xs mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
+      <div>
+        <strong class="text-white">مختبر هندسة المواد</strong> — جامعة الكوفة | منصة تفاعلية لاختيار المواد والفحوصات والحرارة
+      </div>
+      <div class="text-slate-400">
+        جميع الحقوق محفوظة © <span class="text-blue-400 font-bold">Reda Mohammed</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== 1. MATERIALS DATABASE ====================
+    const materialsDB = [
+      {
+        id: 'al7075',
+        name: 'ألمنيوم طيران (Aluminum 7075-T6)',
+        category: 'معادن',
+        yieldStrength: 503,
+        tensile: 572,
+        compressive: 520,
+        density: 2.81,
+        maxTemp: 180,
+        alpha: 23.6,
+        youngs: 71.7,
+        elongation: 11,
+        fatigueLimit: 160,
+        fatigueScore: 7,
+        conductivity: 33,
+        corrosion: 'fair',
+        cost: 'medium',
+        ductile: true,
+        color: '#94a3b8',
+        applications: 'أجنحة الطائرات، العوارض الرئيسية، التروس عالية الإجهاد',
+        why: 'يمتلك مقاومة نوعية (قوة إلى وزن) تضاهي الفولاذ، مما يجعله أساسياً في هياكل الطائرات.'
+      },
+      {
+        id: 'al6061',
+        name: 'سبائك الألمنيوم (Aluminum 6061-T6)',
+        category: 'معادن',
+        yieldStrength: 276,
+        tensile: 310,
+        compressive: 280,
+        density: 2.70,
+        maxTemp: 200,
+        alpha: 23.5,
+        youngs: 69,
+        elongation: 12,
+        fatigueLimit: 96,
+        fatigueScore: 7,
+        conductivity: 43,
+        corrosion: 'good',
+        cost: 'low',
+        ductile: true,
+        color: '#cbd5e1',
+        applications: 'هياكل السيارات، الدراجات، الإطارات المعدنية، التطبيقات البحرية',
+        why: 'توازن ممتاز بين خفة الوزن، مقاومة التآكل، وسهولة اللحام والتشغيل بتكلفة اقتصادية.'
+      },
+      {
+        id: 'steel1045',
+        name: 'فولاذ كربوني متوسط (AISI 1045 Steel)',
+        category: 'معادن',
+        yieldStrength: 450,
+        tensile: 585,
+        compressive: 585,
+        density: 7.85,
+        maxTemp: 400,
+        alpha: 11.5,
+        youngs: 205,
+        elongation: 16,
+        fatigueLimit: 270,
+        fatigueScore: 8,
+        conductivity: 10,
+        corrosion: 'poor',
+        cost: 'low',
+        ductile: true,
+        color: '#64748b',
+        applications: 'أعمدة نقل الحركة (Shafts)، التروس، المحاور، البراغي الصناعية',
+        why: 'صلابة ومقاومة شد وكلال عالية بتكلفة منخفضة، لكنه يحتاج طلاء للحماية من الرطوبة.'
+      },
+      {
+        id: 'ss316',
+        name: 'فولاذ مقاوم للصدأ (Stainless Steel 316)',
+        category: 'معادن',
+        yieldStrength: 290,
+        tensile: 580,
+        compressive: 550,
+        density: 8.0,
+        maxTemp: 800,
+        alpha: 16.0,
+        youngs: 193,
+        elongation: 40,
+        fatigueLimit: 260,
+        fatigueScore: 8,
+        conductivity: 2.5,
+        corrosion: 'excellent',
+        cost: 'medium',
+        ductile: true,
+        color: '#e2e8f0',
+        applications: 'المعدات البحرية، الأنابيب الكيميائية، المبادلات الحرارية، الأدوات الطبية',
+        why: 'مقاومة فائقة للتآكل والأملاح والحرارة العالية مع مطيلية ممتازة.'
+      },
+      {
+        id: 'ti6al4v',
+        name: 'سبائك التيتانيوم (Ti-6Al-4V)',
+        category: 'معادن',
+        yieldStrength: 880,
+        tensile: 950,
+        compressive: 970,
+        density: 4.43,
+        maxTemp: 450,
+        alpha: 8.6,
+        youngs: 114,
+        elongation: 14,
+        fatigueLimit: 510,
+        fatigueScore: 9,
+        conductivity: 1,
+        corrosion: 'excellent',
+        cost: 'high',
+        ductile: true,
+        color: '#9ca3af',
+        applications: 'محركات الطائرات، وصلات الأجنحة، الغرسات الطبية، تطبيقات الفضاء',
+        why: 'مقاومة كلال وتآكل استثنائية مع نسبة قوة إلى وزن عالية جداً.'
+      },
+      {
+        id: 'inconel718',
+        name: 'سبيكة إنكونيل (Inconel 718)',
+        category: 'معادن',
+        yieldStrength: 1035,
+        tensile: 1240,
+        compressive: 1200,
+        density: 8.19,
+        maxTemp: 700,
+        alpha: 12.8,
+        youngs: 200,
+        elongation: 12,
+        fatigueLimit: 580,
+        fatigueScore: 9,
+        conductivity: 1.5,
+        corrosion: 'excellent',
+        cost: 'high',
+        ductile: true,
+        color: '#78716c',
+        applications: 'التوربينات الغازية، الأفران الصناعية، فوهات الصواريخ',
+        why: 'تحافظ على مقاومتها الميكانيكية في درجات الحرارة الفائقة التي تنهار عندها المعادن الأخرى.'
+      },
+      {
+        id: 'copper',
+        name: 'نحاس كهربائي نقي (Copper C11000)',
+        category: 'معادن',
+        yieldStrength: 195,
+        tensile: 235,
+        compressive: 220,
+        density: 8.94,
+        maxTemp: 250,
+        alpha: 16.5,
+        youngs: 117,
+        elongation: 35,
+        fatigueLimit: 90,
+        fatigueScore: 6,
+        conductivity: 100,
+        corrosion: 'good',
+        cost: 'medium',
+        ductile: true,
+        color: '#d97706',
+        applications: 'أسلاك الكهرباء، المحولات، المبادلات الحرارية، قضبان التوصيل',
+        why: 'أعلى موصلية كهربائية وحرارية بين المعادن الهندسية الشائعة مع مرونة عالية للسحب.'
+      },
+      {
+        id: 'cfrp',
+        name: 'ألياف الكربون (Carbon Fiber Epoxy)',
+        category: 'مواد مركبة',
+        yieldStrength: 1450,
+        tensile: 1500,
+        compressive: 1100,
+        density: 1.60,
+        maxTemp: 150,
+        alpha: 2.1,
+        youngs: 135,
+        elongation: 1.5,
+        fatigueLimit: 900,
+        fatigueScore: 10,
+        conductivity: 0.1,
+        corrosion: 'excellent',
+        cost: 'high',
+        ductile: false,
+        color: '#1e293b',
+        applications: 'هياكل الطائرات الحديثة (B787/A350)، سيارات الفورمولا، المعدات الرياضية',
+        why: 'أعلى مقاومة نوعية وصلابة نوعية ومقاومة كلال، لكنها مادة هشة تنكسر فجأة دون استطالة كبيرة.'
+      },
+      {
+        id: 'xlpe',
+        name: 'عازل كابلات XLPE (بولي إيثيلين متشابك)',
+        category: 'بوليمرات',
+        yieldStrength: 20,
+        tensile: 24,
+        compressive: 25,
+        density: 0.93,
+        maxTemp: 90,
+        alpha: 150,
+        youngs: 0.8,
+        elongation: 350,
+        fatigueLimit: 8,
+        fatigueScore: 6,
+        conductivity: 0,
+        corrosion: 'excellent',
+        cost: 'low',
+        ductile: true,
+        color: '#38bdf8',
+        applications: 'عزل كابلات الكهرباء الأرضية والخارجية، كابلات الجهد المتوسط والعالي',
+        why: 'عازل كهربائي ممتاز مقاوم للرطوبة والحرارة حتى 90°C مقارنة بالـ PVC التقليدي.'
+      },
+      {
+        id: 'silicone',
+        name: 'مطاط السيليكون الحراري (Silicone Rubber)',
+        category: 'بوليمرات',
+        yieldStrength: 7,
+        tensile: 10,
+        compressive: 12,
+        density: 1.20,
+        maxTemp: 200,
+        alpha: 250,
+        youngs: 0.05,
+        elongation: 400,
+        fatigueLimit: 4,
+        fatigueScore: 7,
+        conductivity: 0,
+        corrosion: 'excellent',
+        cost: 'medium',
+        ductile: true,
+        color: '#f43f5e',
+        applications: 'عزل الأسلاك في الأفران والمحركات، الحشوات الحرارية، الكابلات المرنة',
+        why: 'يجمع بين العزل الكهربائي، المرونة الفائقة، وتحمل درجات حرارة مستمرة تصل إلى 200°C.'
+      },
+      {
+        id: 'peek',
+        name: 'بوليمر بيك الهندسي (PEEK)',
+        category: 'بوليمرات',
+        yieldStrength: 95,
+        tensile: 100,
+        compressive: 118,
+        density: 1.32,
+        maxTemp: 250,
+        alpha: 47,
+        youngs: 3.6,
+        elongation: 20,
+        fatigueLimit: 45,
+        fatigueScore: 8,
+        conductivity: 0,
+        corrosion: 'excellent',
+        cost: 'high',
+        ductile: true,
+        color: '#d6d3d1',
+        applications: 'عوازل الفضاء، صمامات النفط والغاز، التروس عالية الحرارة',
+        why: 'أقوى البوليمرات الهندسية؛ يتحمل الحرارة والكيماويات بوزن خفيف جداً.'
+      },
+      {
+        id: 'brass_c360',
+        name: 'نحاس أصفر براس (Brass C36000)',
+        category: 'معادن',
+        yieldStrength: 310,
+        tensile: 400,
+        compressive: 390,
+        density: 8.50,
+        maxTemp: 250,
+        alpha: 20.5,
+        youngs: 97,
+        elongation: 25,
+        fatigueLimit: 130,
+        fatigueScore: 7,
+        conductivity: 26,
+        corrosion: 'good',
+        cost: 'low',
+        ductile: true,
+        color: '#eab308',
+        applications: 'الصمامات، التجهيزات الهيدروليكية، الأقفال، المسننات الدقيقة',
+        why: 'سهل التشغيل الآلي (Machinability) جداً مع مقاومة جيدة للتآكل ومظهر معدني مناسب للصمامات والوصلات.'
+      },
+      {
+        id: 'cast_iron_gg25',
+        name: 'حديد زهر رمادي (Grey Cast Iron EN-GJL-250)',
+        category: 'معادن',
+        yieldStrength: 180,
+        tensile: 250,
+        compressive: 820,
+        density: 7.20,
+        maxTemp: 420,
+        alpha: 10.5,
+        youngs: 110,
+        elongation: 0.8,
+        fatigueLimit: 110,
+        fatigueScore: 6,
+        conductivity: 14,
+        corrosion: 'poor',
+        cost: 'low',
+        ductile: false,
+        color: '#475569',
+        applications: 'قواعد المكائن، كتل المحركات، أقراص المكابح، أغطية المناهل',
+        why: 'مقاومة انضغاط عالية جداً وقدرة ممتازة على إخماد الاهتزازات بتكلفة منخفضة، لكنه هش تحت الشد.'
+      },
+      {
+        id: 'magnesium_az31',
+        name: 'سبيكة مغنيسيوم (Magnesium AZ31B)',
+        category: 'معادن',
+        yieldStrength: 200,
+        tensile: 260,
+        compressive: 150,
+        density: 1.77,
+        maxTemp: 150,
+        alpha: 26.0,
+        youngs: 45,
+        elongation: 15,
+        fatigueLimit: 105,
+        fatigueScore: 6,
+        conductivity: 29,
+        corrosion: 'poor',
+        cost: 'medium',
+        ductile: true,
+        color: '#a3b1c6',
+        applications: 'أغلفة الحواسيب والأجهزة المحمولة، أجزاء نقل الحركة خفيفة الوزن',
+        why: 'أخف المعادن الإنشائية كثافةً، مما يقلل الوزن بشكل كبير في التطبيقات الحساسة للكتلة مع الحاجة لحماية سطحية.'
+      },
+      {
+        id: 'gfrp',
+        name: 'ألياف الزجاج الإيبوكسية (Glass Fiber Epoxy / GFRP)',
+        category: 'مواد مركبة',
+        yieldStrength: 420,
+        tensile: 480,
+        compressive: 410,
+        density: 1.95,
+        maxTemp: 140,
+        alpha: 12.0,
+        youngs: 25,
+        elongation: 2.5,
+        fatigueLimit: 170,
+        fatigueScore: 7,
+        conductivity: 0,
+        corrosion: 'excellent',
+        cost: 'medium',
+        ductile: false,
+        color: '#10b981',
+        applications: 'خزانات المواد الكيميائية، هياكل القوارب، ريش التوربينات، العوازل الإنشائية',
+        why: 'يجمع بين العزل الكهربائي، مقاومة التآكل، والوزن الخفيف بتكلفة أقل من ألياف الكربون.'
+      },
+      {
+        id: 'ptfe',
+        name: 'تفلون PTFE (بولي تترافلوروإيثيلين)',
+        category: 'بوليمرات',
+        yieldStrength: 23,
+        tensile: 28,
+        compressive: 22,
+        density: 2.20,
+        maxTemp: 260,
+        alpha: 135,
+        youngs: 0.5,
+        elongation: 300,
+        fatigueLimit: 9,
+        fatigueScore: 6,
+        conductivity: 0,
+        corrosion: 'excellent',
+        cost: 'medium',
+        ductile: true,
+        color: '#f1f5f9',
+        applications: 'بطانات الصمامات الكيميائية، موانع التسرب، أسطح منخفضة الاحتكاك',
+        why: 'خمول كيميائي شبه تام ومعامل احتكاك منخفض جداً مع تحمل حراري يصل إلى 260°C.'
+      },
+      {
+        id: 'polycarbonate',
+        name: 'بولي كربونات (Polycarbonate / PC)',
+        category: 'بوليمرات',
+        yieldStrength: 62,
+        tensile: 65,
+        compressive: 80,
+        density: 1.20,
+        maxTemp: 125,
+        alpha: 65,
+        youngs: 2.4,
+        elongation: 110,
+        fatigueLimit: 24,
+        fatigueScore: 7,
+        conductivity: 0,
+        corrosion: 'good',
+        cost: 'low',
+        ductile: true,
+        color: '#bae6fd',
+        applications: 'الواقيات الشفافة، عدسات المصابيح، أغطية الحماية والمعدات',
+        why: 'مقاومة صدمات عالية جداً وشفافية بصرية جيدة مع وزن خفيف وسهولة تشكيل.'
+      }
+    ];
+
+    let comparedIds = [];
+
+    // ==================== 2. NAVIGATION ====================
+    function switchTab(tab) {
+      const tabs = ['selector', 'lab', 'thermal', 'database'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}-btn`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-300');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      if (tab === 'database') renderDatabase();
+      if (tab === 'lab') {
+        updateLabSpecs();
+        drawMachineFrame(0, false);
+      }
+      if (tab === 'thermal') {
+        updateThermalSpecs();
+        renderThermalBars();
+      }
+    }
+
+    // ==================== 3. SMART SELECTOR ====================
+    function applyPreset(type) {
+      const temp = document.getElementById('filter-temp');
+      const priority = document.getElementById('filter-priority');
+      const env = document.getElementById('filter-env');
+      const budget = document.getElementById('filter-budget');
+
+      if (type === 'aerospace') {
+        temp.value = 'medium'; priority.value = 'specific_strength'; env.value = 'humid'; budget.value = 'high';
+      } else if (type === 'electrical') {
+        temp.value = 'medium'; priority.value = 'conductivity'; env.value = 'indoor'; budget.value = 'medium';
+      } else if (type === 'marine') {
+        temp.value = 'low'; priority.value = 'strength'; env.value = 'corrosive'; budget.value = 'medium';
+      } else if (type === 'engine') {
+        temp.value = 'extreme'; priority.value = 'strength'; env.value = 'humid'; budget.value = 'high';
+      }
+      recommendMaterials();
+    }
+
+    function recommendMaterials() {
+      const tempReq = document.getElementById('filter-temp').value;
+      const priorityReq = document.getElementById('filter-priority').value;
+      const envReq = document.getElementById('filter-env').value;
+      const budgetReq = document.getElementById('filter-budget').value;
+
+      const tempMap = { low: 80, medium: 180, high: 400, extreme: 650 };
+      const reqTempVal = tempMap[tempReq];
+
+      const scored = materialsDB.map(mat => {
+        let score = 45;
+        const specStrength = Math.round(mat.tensile / mat.density);
+
+        if (mat.maxTemp >= reqTempVal) score += 20;
+        else score -= 45;
+
+        if (priorityReq === 'specific_strength') {
+          score += Math.min(30, (specStrength / 400) * 30);
+        } else if (priorityReq === 'strength') {
+          score += Math.min(30, (mat.tensile / 1200) * 30);
+        } else if (priorityReq === 'fatigue') {
+          score += (mat.fatigueScore / 10) * 30;
+        } else if (priorityReq === 'conductivity') {
+          if (mat.conductivity > 20) score += (mat.conductivity / 100) * 40;
+          else score -= 40;
+        } else if (priorityReq === 'insulation') {
+          if (mat.conductivity === 0) score += 40;
+          else score -= 45;
+        }
+
+        if (envReq === 'corrosive') {
+          if (mat.corrosion === 'excellent') score += 20;
+          else if (mat.corrosion === 'good') score += 5;
+          else score -= 35;
+        } else if (envReq === 'humid') {
+          if (mat.corrosion === 'poor') score -= 25;
+          else score += 10;
+        } else {
+          score += 10;
+        }
+
+        if (budgetReq === 'low') {
+          if (mat.cost === 'low') score += 15;
+          else if (mat.cost === 'medium') score -= 5;
+          else score -= 25;
+        } else if (budgetReq === 'medium') {
+          if (mat.cost === 'high') score -= 10;
+          else score += 10;
+        } else {
+          score += 10;
+        }
+
+        const matchPercent = Math.max(12, Math.min(99, Math.round(score)));
+        return { ...mat, specStrength, matchPercent };
+      });
+
+      scored.sort((a, b) => b.matchPercent - a.matchPercent);
+      const top3 = scored.slice(0, 3);
+
+      const grid = document.getElementById('recommendations-grid');
+      grid.innerHTML = top3.map((mat, index) => `
+        <div class="bg-white rounded-xl shadow-sm border ${index === 0 ? 'border-blue-500 ring-2 ring-blue-100' : 'border-slate-200'} p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${index === 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                الترشيح #${index + 1}
+              </span>
+              <span class="text-sm font-extrabold text-emerald-600">${mat.matchPercent}% تطابق</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">${mat.name}</h3>
+            <span class="text-xs text-slate-500 block mb-4">التصنيف: ${mat.category} | أقصى حرارة: <strong class="text-orange-600">${mat.maxTemp}°C</strong></span>
+
+            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-lg text-center mb-4 border border-slate-100">
+              <div>
+                <span class="block text-[10px] text-slate-500">مقاومة الشد</span>
+                <span class="font-bold text-xs text-slate-800">${mat.tensile} MPa</span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-slate-500">الكثافة</span>
+                <span class="font-bold text-xs text-slate-800">${mat.density} g/cm³</span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-slate-500">مقاومة نوعية</span>
+                <span class="font-bold text-xs text-slate-800">${mat.specStrength}</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              <strong class="text-slate-800">التحليل الهندسي:</strong> ${mat.why}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <p class="text-[11px] text-slate-500"><strong class="text-slate-700">تطبيقات:</strong> ${mat.applications}</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="sendToLab('${mat.id}')" class="py-2 bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">
+                🔬 فحص ميكانيكي
+              </button>
+              <button onclick="sendToThermal('${mat.id}')" class="py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-lg transition">
+                🔥 فحص حراري
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function sendToLab(matId) {
+      document.getElementById('lab-material').value = matId;
+      switchTab('lab');
+    }
+
+    function sendToThermal(matId) {
+      document.getElementById('thermal-material').value = matId;
+      switchTab('thermal');
+    }
+
+    // ==================== 4. MECHANICAL TESTING LAB (UTM) ====================
+    let animId = null;
+    let isTesting = false;
+    let progress = 0;
+    let curvePoints = [];
+
+    function initSelects() {
+      const optionsHTML = materialsDB.map(m => `<option value="${m.id}">${m.name} (حد الحرارة: ${m.maxTemp}°C)</option>`).join('');
+      document.getElementById('lab-material').innerHTML = optionsHTML;
+      document.getElementById('thermal-material').innerHTML = optionsHTML;
+    }
+
+    function toggleShapeInputs() {
+      const shape = document.getElementById('lab-shape').value;
+      document.getElementById('input-cylinder').classList.toggle('hidden', shape !== 'cylinder');
+      document.getElementById('input-rect').classList.toggle('hidden', shape !== 'rect');
+      updateLabSpecs();
+    }
+
+    function getSelectedLabMaterial() {
+      const id = document.getElementById('lab-material').value;
+      return materialsDB.find(m => m.id === id) || materialsDB[0];
+    }
+
+    function getSpecimenArea() {
+      const shape = document.getElementById('lab-shape').value;
+      if (shape === 'cylinder') {
+        const d = parseFloat(document.getElementById('lab-diameter').value) || 10;
+        return Math.PI * Math.pow(d / 2, 2);
+      } else {
+        const w = parseFloat(document.getElementById('lab-width').value) || 12;
+        const t = parseFloat(document.getElementById('lab-thickness').value) || 4;
+        return w * t;
+      }
+    }
+
+    function updateLabSpecs() {
+      resetTest();
+      const mat = getSelectedLabMaterial();
+      const area = getSpecimenArea();
+      const testType = document.getElementById('lab-test-type').value;
+
+      document.getElementById('input-fatigue-stress').classList.toggle('hidden', testType !== 'fatigue');
+      document.getElementById('calc-area').textContent = `${area.toFixed(2)} mm²`;
+
+      let targetStress = mat.tensile;
+      if (testType === 'compression') targetStress = mat.compressive;
+      if (testType === 'fatigue') targetStress = parseFloat(document.getElementById('lab-cyclic-stress').value) || 250;
+
+      const maxForceKN = (targetStress * area) / 1000;
+      document.getElementById('calc-max-force').textContent = `${maxForceKN.toFixed(2)} kN`;
+
+      if (testType === 'fatigue') {
+        document.getElementById('chart-title').textContent = 'منحنى الكلال (S-N Curve)';
+        document.getElementById('readout-1-label').textContent = 'الحمل الدوري';
+        document.getElementById('readout-2-label').textContent = 'الإجهاد (S)';
+        document.getElementById('readout-3-label').textContent = 'عدد الدورات (N)';
+      } else {
+        document.getElementById('chart-title').textContent = 'منحنى الإجهاد - الانفعال (Stress-Strain)';
+        document.getElementById('readout-1-label').textContent = 'القوة (Force)';
+        document.getElementById('readout-2-label').textContent = 'الإجهاد (Stress)';
+        document.getElementById('readout-3-label').textContent = 'الانفعال (Strain)';
+      }
+
+      drawEmptyChart();
+      drawMachineFrame(0, false);
+    }
+
+    function resetTest() {
+      if (animId) cancelAnimationFrame(animId);
+      isTesting = false;
+      progress = 0;
+      curvePoints = [];
+      document.getElementById('btn-start-test').disabled = false;
+      document.getElementById('btn-start-test').classList.remove('opacity-50');
+      document.getElementById('test-status-badge').textContent = 'جاهز للفحص';
+      document.getElementById('test-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600';
+
+      document.getElementById('readout-1-val').textContent = '0.0 kN';
+      document.getElementById('readout-2-val').textContent = '0 MPa';
+      document.getElementById('readout-3-val').textContent = '0.00%';
+
+      drawEmptyChart();
+      drawMachineFrame(0, false);
+    }
+
+    function startTest() {
+      if (isTesting) return;
+      resetTest();
+      isTesting = true;
+      document.getElementById('btn-start-test').disabled = true;
+      document.getElementById('btn-start-test').classList.add('opacity-50');
+      document.getElementById('test-status-badge').textContent = 'جاري التحميل...';
+      document.getElementById('test-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800';
+
+      const mat = getSelectedLabMaterial();
+      const area = getSpecimenArea();
+      const testType = document.getElementById('lab-test-type').value;
+
+      const cyclicStress = parseFloat(document.getElementById('lab-cyclic-stress').value) || 250;
+      let failureCycles = 10000000;
+      let willFailInFatigue = false;
+
+      if (testType === 'fatigue') {
+        if (cyclicStress >= mat.tensile) {
+          failureCycles = 1;
+          willFailInFatigue = true;
+        } else if (cyclicStress > mat.fatigueLimit) {
+          const ratio = (mat.tensile - cyclicStress) / (mat.tensile - mat.fatigueLimit);
+          failureCycles = Math.round(Math.pow(10, 1 + ratio * 6));
+          willFailInFatigue = true;
+        }
+      }
+
+      function step() {
+        progress += 0.012;
+        if (progress >= 1) progress = 1;
+
+        if (testType === 'tensile' || testType === 'compression') {
+          const maxStress = testType === 'tensile' ? mat.tensile : mat.compressive;
+          const yieldS = mat.yieldStrength;
+          const maxStrain = mat.elongation;
+
+          const currentStrain = progress * maxStrain;
+          let currentStress = 0;
+
+          const yieldRatio = mat.ductile ? 0.25 : 0.92;
+          if (progress <= yieldRatio) {
+            currentStress = (progress / yieldRatio) * yieldS;
+          } else if (mat.ductile) {
+            const plasticP = (progress - yieldRatio) / (1 - yieldRatio);
+            if (plasticP < 0.75) {
+              currentStress = yieldS + (maxStress - yieldS) * Math.sin((plasticP / 0.75) * (Math.PI / 2));
+            } else {
+              const neckP = (plasticP - 0.75) / 0.25;
+              currentStress = maxStress - (maxStress * 0.12 * neckP);
+            }
+          } else {
+            currentStress = yieldS + ((progress - yieldRatio) / (1 - yieldRatio)) * (maxStress - yieldS);
+          }
+
+          const currentForceKN = (currentStress * area) / 1000;
+
+          document.getElementById('readout-1-val').textContent = `${currentForceKN.toFixed(2)} kN`;
+          document.getElementById('readout-2-val').textContent = `${Math.round(currentStress)} MPa`;
+          document.getElementById('readout-3-val').textContent = `${currentStrain.toFixed(2)}%`;
+
+          curvePoints.push({ x: progress, y: currentStress / (maxStress * 1.15) });
+          drawStressStrainChart(progress === 1);
+          drawMachineFrame(progress, progress === 1);
+
+          if (progress === 1) {
+            finishTest(testType, mat, maxStress, area, maxStrain);
+            return;
+          }
+        } else {
+          const maxLog = willFailInFatigue ? Math.log10(Math.max(10, failureCycles)) : 7;
+          const currentLog = progress * maxLog;
+          const currentCycles = Math.round(Math.pow(10, currentLog));
+          const forceKN = (cyclicStress * area) / 1000;
+
+          document.getElementById('readout-1-val').textContent = `±${forceKN.toFixed(2)} kN`;
+          document.getElementById('readout-2-val').textContent = `${cyclicStress} MPa`;
+          document.getElementById('readout-3-val').textContent = currentCycles.toLocaleString();
+
+          drawSNChart(mat, cyclicStress, currentLog, willFailInFatigue && progress === 1);
+          drawMachineFrame(progress, willFailInFatigue && progress === 1);
+
+          if (progress === 1) {
+            finishFatigueTest(mat, cyclicStress, failureCycles, willFailInFatigue);
+            return;
+          }
+        }
+
+        animId = requestAnimationFrame(step);
+      }
+
+      animId = requestAnimationFrame(step);
+    }
+
+    function finishTest(testType, mat, maxStress, area, maxStrain) {
+      isTesting = false;
+      document.getElementById('btn-start-test').disabled = false;
+      document.getElementById('btn-start-test').classList.remove('opacity-50');
+      document.getElementById('test-status-badge').textContent = testType === 'tensile' ? 'انكسرت العينة!' : 'انهارت العينة!';
+      document.getElementById('test-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700';
+
+      const maxForceKN = ((maxStress * area) / 1000).toFixed(2);
+      const behavior = mat.ductile ? 'مطيلي (Ductile) مع استطالة وتخصّر واضح قبل الكسر' : 'هش (Brittle) حيث انهارت المادة فجأة عند أقصى إجهاد';
+      document.getElementById('test-summary-box').innerHTML = `
+        <strong>نتيجة الفحص (${mat.name}):</strong><br>
+        • أقصى قوة تحملتها العينة: <strong>${maxForceKN} kN</strong> عند إجهاد <strong>${maxStress} MPa</strong>.<br>
+        • سلوك الانهيار: ${behavior} (استطالة قصوى ${maxStrain}%).
+      `;
+    }
+
+    function finishFatigueTest(mat, stress, cycles, failed) {
+      isTesting = false;
+      document.getElementById('btn-start-test').disabled = false;
+      document.getElementById('btn-start-test').classList.remove('opacity-50');
+
+      if (failed) {
+        document.getElementById('test-status-badge').textContent = 'فشل بالكلال (Fatigue Fracture)';
+        document.getElementById('test-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700';
+        document.getElementById('test-summary-box').innerHTML = `
+          <strong>نتيجة فحص الكلال:</strong><br>
+          الإجهاد المطبق (<strong>${stress} MPa</strong>) أعلى من حد الكلال للمادة (<strong>${mat.fatigueLimit} MPa</strong>)، مما أدى للكسر عند <strong>${cycles.toLocaleString()} دورة</strong>.
+        `;
+      } else {
+        document.getElementById('test-status-badge').textContent = 'اجتازت 10 مليون دورة بنجاح';
+        document.getElementById('test-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-700';
+        document.getElementById('test-summary-box').innerHTML = `
+          <strong>نتيجة فحص الكلال:</strong><br>
+          الإجهاد المطبق (<strong>${stress} MPa</strong>) ضمن حد التحمل الدوري للمادة (<strong>${mat.fatigueLimit} MPa</strong>).
+        `;
+      }
+    }
+
+    function drawMachineFrame(prog, fractured) {
+      const canvas = document.getElementById('machineCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const mat = getSelectedLabMaterial();
+      const testType = document.getElementById('lab-test-type').value;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(35, 25, 16, 280);
+      ctx.fillRect(w - 51, 25, 16, 280);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(20, 295, w - 40, 22);
+      ctx.fillRect(20, 15, w - 40, 18);
+
+      let deltaY = 0;
+      if (testType === 'tensile') deltaY = -prog * 35;
+      else if (testType === 'compression') deltaY = prog * 35;
+      else deltaY = isTesting && !fractured ? Math.sin(prog * 80) * 6 : 0;
+
+      const topGripY = 85 + deltaY;
+      const bottomGripY = 235;
+
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(28, topGripY - 22, w - 56, 22);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(w / 2 - 28, topGripY, 56, 18);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(w / 2 - 28, bottomGripY - 18, 56, 18);
+
+      const specTop = topGripY + 18;
+      const specBottom = bottomGripY - 18;
+      const specHeight = specBottom - specTop;
+      const midY = (specTop + specBottom) / 2;
+
+      let baseWidth = testType === 'compression' ? 26 + prog * 14 : 26;
+
+      ctx.fillStyle = mat.color;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+
+      if (!fractured) {
+        ctx.beginPath();
+        if (testType === 'tensile' && mat.ductile && prog > 0.6) {
+          const neckFactor = ((prog - 0.6) / 0.4) * 8;
+          ctx.moveTo(w / 2 - baseWidth / 2, specTop);
+          ctx.quadraticCurveTo(w / 2 - baseWidth / 2 + neckFactor, midY, w / 2 - baseWidth / 2, specBottom);
+          ctx.lineTo(w / 2 + baseWidth / 2, specBottom);
+          ctx.quadraticCurveTo(w / 2 + baseWidth / 2 - neckFactor, midY, w / 2 + baseWidth / 2, specTop);
+        } else if (testType === 'compression') {
+          ctx.moveTo(w / 2 - 13, specTop);
+          ctx.quadraticCurveTo(w / 2 - baseWidth / 2 - 4, midY, w / 2 - 13, specBottom);
+          ctx.lineTo(w / 2 + 13, specBottom);
+          ctx.quadraticCurveTo(w / 2 + baseWidth / 2 + 4, midY, w / 2 + 13, specTop);
+        } else {
+          ctx.rect(w / 2 - baseWidth / 2, specTop, baseWidth, specHeight);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        if (isTesting) {
+          ctx.fillStyle = testType === 'tensile' ? '#38bdf8' : (testType === 'compression' ? '#f59e0b' : '#f43f5e');
+          ctx.font = 'bold 12px Cairo';
+          ctx.textAlign = 'center';
+          const arrowText = testType === 'tensile' ? '▲ شد ▲' : (testType === 'compression' ? '▼ ضغط ▼' : '⇅ تحميل دوري');
+          ctx.fillText(arrowText, w / 2, topGripY - 28);
+        }
+      } else {
+        const gap = 10;
+        ctx.fillRect(w / 2 - baseWidth / 2, specTop, baseWidth, specHeight / 2 - gap);
+        ctx.fillRect(w / 2 - baseWidth / 2, midY + gap, baseWidth, specHeight / 2 - gap);
+
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 18, midY);
+        ctx.lineTo(w / 2 + 18, midY);
+        ctx.stroke();
+      }
+    }
+
+    function drawEmptyChart() {
+      const canvas = document.getElementById('chartCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const testType = document.getElementById('lab-test-type').value;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = 45; x < w - 15; x += 30) {
+        ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, h - 35); ctx.stroke();
+      }
+      for (let y = 20; y < h - 35; y += 30) {
+        ctx.beginPath(); ctx.moveTo(45, y); ctx.lineTo(w - 15, y); ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(45, 20);
+      ctx.lineTo(45, h - 35);
+      ctx.lineTo(w - 15, h - 35);
+      ctx.stroke();
+
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 11px Cairo';
+      ctx.textAlign = 'center';
+      ctx.fillText(testType === 'fatigue' ? 'عدد الدورات Log(N)' : 'الانفعال Strain (%)', w / 2 + 15, h - 10);
+
+      ctx.save();
+      ctx.translate(15, h / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('الإجهاد Stress (MPa)', 0, 0);
+      ctx.restore();
+    }
+
+    function drawStressStrainChart(finished) {
+      drawEmptyChart();
+      const canvas = document.getElementById('chartCanvas');
+      const ctx = canvas.getContext('2d');
+      const plotW = canvas.width - 65;
+      const plotH = canvas.height - 60;
+      const originX = 45;
+      const originY = canvas.height - 35;
+
+      if (curvePoints.length === 0) return;
+
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      curvePoints.forEach((pt, i) => {
+        const px = originX + pt.x * plotW;
+        const py = originY - pt.y * plotH;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      const last = curvePoints[curvePoints.length - 1];
+      const lx = originX + last.x * plotW;
+      const ly = originY - last.y * plotH;
+
+      ctx.fillStyle = finished ? '#ef4444' : '#10b981';
+      ctx.beginPath();
+      ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (finished) {
+        ctx.fillStyle = '#ef4444';
+        ctx.font = 'bold 11px Cairo';
+        ctx.fillText('✕ كسر', lx - 15, ly - 10);
+      }
+    }
+
+    function drawSNChart(mat, appliedStress, currentLog, failed) {
+      drawEmptyChart();
+      const canvas = document.getElementById('chartCanvas');
+      const ctx = canvas.getContext('2d');
+      const plotW = canvas.width - 65;
+      const plotH = canvas.height - 60;
+      const originX = 45;
+      const originY = canvas.height - 35;
+
+      const maxScaleS = mat.tensile * 1.1;
+      const yUTS = originY - (mat.tensile / maxScaleS) * plotH;
+      const yLimit = originY - (mat.fatigueLimit / maxScaleS) * plotH;
+      const xLimit = originX + (6 / 7) * plotW;
+
+      ctx.strokeStyle = '#94a3b8';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(originX, yUTS);
+      ctx.lineTo(xLimit, yLimit);
+      ctx.lineTo(originX + plotW, yLimit);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const yApplied = originY - Math.min(1, appliedStress / maxScaleS) * plotH;
+      const xCurrent = originX + (currentLog / 7) * plotW;
+
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(originX, yApplied);
+      ctx.lineTo(xCurrent, yApplied);
+      ctx.stroke();
+
+      ctx.fillStyle = failed ? '#ef4444' : '#10b981';
+      ctx.beginPath();
+      ctx.arc(xCurrent, yApplied, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // ==================== 5. THERMAL EXPOSURE LAB ====================
+    let thermalAnimId = null;
+    let isHeating = false;
+    let currentHeatTemp = 25;
+
+    function getSelectedThermalMaterial() {
+      const id = document.getElementById('thermal-material').value;
+      return materialsDB.find(m => m.id === id) || materialsDB[0];
+    }
+
+    function updateThermalTargetLabel() {
+      const val = parseFloat(document.getElementById('thermal-target-temp').value) || 25;
+      document.getElementById('thermal-target-label').textContent = `${val}°C`;
+      updateThermalSpecs();
+    }
+
+    function updateThermalSpecs() {
+      const mat = getSelectedThermalMaterial();
+      const targetTemp = parseFloat(document.getElementById('thermal-target-temp').value) || 25;
+      const length0 = parseFloat(document.getElementById('thermal-length').value) || 100;
+
+      document.getElementById('thermal-max-safe').textContent = `${mat.maxTemp}°C`;
+      document.getElementById('thermal-alpha-val').textContent = `${mat.alpha} × 10⁻⁶ /°C`;
+
+      const deltaT = Math.max(0, targetTemp - 25);
+      const predDeltaMM = length0 * (mat.alpha * 1e-6) * deltaT;
+      document.getElementById('thermal-pred-delta').textContent = `+${predDeltaMM.toFixed(3)} mm`;
+
+      if (!isHeating) {
+        drawThermalCanvas(mat, currentHeatTemp, length0);
+      }
+      renderThermalBars();
+    }
+
+    function resetThermalTest() {
+      if (thermalAnimId) cancelAnimationFrame(thermalAnimId);
+      isHeating = false;
+      currentHeatTemp = 25;
+      const mat = getSelectedThermalMaterial();
+      const length0 = parseFloat(document.getElementById('thermal-length').value) || 100;
+
+      document.getElementById('btn-start-thermal').disabled = false;
+      document.getElementById('btn-start-thermal').classList.remove('opacity-50');
+      document.getElementById('thermal-live-temp').textContent = '25°C';
+      document.getElementById('thermal-live-delta').textContent = '0.000 mm';
+      document.getElementById('thermal-live-ratio').textContent = `${Math.round((25 / mat.maxTemp) * 100)}%`;
+      document.getElementById('thermal-status-badge').textContent = 'ضمن الحدود الآمنة';
+      document.getElementById('thermal-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+
+      drawThermalCanvas(mat, 25, length0);
+    }
+
+    function startThermalTest() {
+      if (isHeating) return;
+      if (thermalAnimId) cancelAnimationFrame(thermalAnimId);
+
+      isHeating = true;
+      currentHeatTemp = 25;
+      const mat = getSelectedThermalMaterial();
+      const targetTemp = parseFloat(document.getElementById('thermal-target-temp').value) || 25;
+      const length0 = parseFloat(document.getElementById('thermal-length').value) || 100;
+
+      document.getElementById('btn-start-thermal').disabled = true;
+      document.getElementById('btn-start-thermal').classList.add('opacity-50');
+      document.getElementById('thermal-status-badge').textContent = 'جاري التسخين...';
+      document.getElementById('thermal-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800';
+
+      const stepVal = targetTemp > 25 ? Math.max(1.5, (targetTemp - 25) / 90) : 0;
+
+      function animateHeat() {
+        currentHeatTemp += stepVal;
+        if (currentHeatTemp >= targetTemp) {
+          currentHeatTemp = targetTemp;
+        }
+
+        const deltaT = Math.max(0, currentHeatTemp - 25);
+        const deltaMM = length0 * (mat.alpha * 1e-6) * deltaT;
+        const loadRatio = Math.round((currentHeatTemp / mat.maxTemp) * 100);
+        const exceeded = currentHeatTemp > mat.maxTemp;
+
+        document.getElementById('thermal-live-temp').textContent = `${Math.round(currentHeatTemp)}°C`;
+        document.getElementById('thermal-live-delta').textContent = `+${deltaMM.toFixed(3)} mm`;
+        document.getElementById('thermal-live-ratio').textContent = `${loadRatio}%`;
+
+        if (exceeded) {
+          document.getElementById('thermal-status-badge').textContent = 'تجاوز حد التحمل الآمن!';
+          document.getElementById('thermal-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700';
+        } else if (loadRatio >= 85) {
+          document.getElementById('thermal-status-badge').textContent = 'قريب من الحد الأقصى';
+          document.getElementById('thermal-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800';
+        } else {
+          document.getElementById('thermal-status-badge').textContent = 'تشغيل حراري آمن';
+          document.getElementById('thermal-status-badge').className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+        }
+
+        drawThermalCanvas(mat, currentHeatTemp, length0);
+
+        if (currentHeatTemp < targetTemp) {
+          thermalAnimId = requestAnimationFrame(animateHeat);
+        } else {
+          isHeating = false;
+          document.getElementById('btn-start-thermal').disabled = false;
+          document.getElementById('btn-start-thermal').classList.remove('opacity-50');
+
+          if (exceeded) {
+            document.getElementById('thermal-summary-box').innerHTML = `
+              <strong class="text-red-700">⚠️ تحذير حراري (${mat.name}):</strong><br>
+              وصلت الحرارة إلى <strong>${Math.round(targetTemp)}°C</strong> متجاوزة أقصى حد تشغيلي آمن للمادة وهو <strong>${mat.maxTemp}°C</strong>، مما يسبب ليونة أو تلفاً أو فقداناً حاداً للخواص الميكانيكية.
+            `;
+          } else {
+            document.getElementById('thermal-summary-box').innerHTML = `
+              <strong class="text-emerald-800">✅ ضمن الحد الآمن (${mat.name}):</strong><br>
+              الحرارة <strong>${Math.round(targetTemp)}°C</strong> لا تتجاوز حد التحمل الأقصى (<strong>${mat.maxTemp}°C</strong>)، ومقدار التمدد الحراري يساوي <strong>+${deltaMM.toFixed(3)} mm</strong>.
+            `;
+          }
+        }
+      }
+
+      thermalAnimId = requestAnimationFrame(animateHeat);
+    }
+
+    function drawThermalCanvas(mat, temp, length0) {
+      const canvas = document.getElementById('thermalCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const heatIntensity = Math.min(1, Math.max(0, (temp - 25) / 700));
+      const exceeded = temp > mat.maxTemp;
+
+      const grad = ctx.createRadialGradient(w / 2, 130, 15, w / 2, 130, 135);
+      grad.addColorStop(0, heatIntensity > 0.3 ? `rgba(249, 115, 22, ${0.15 + heatIntensity * 0.45})` : 'rgba(30, 41, 59, 0.3)');
+      grad.addColorStop(1, 'rgba(2, 6, 23, 0.95)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = heatIntensity > 0.2 ? `rgb(251, ${Math.max(60, 191 - heatIntensity * 130)}, 36)` : '#475569';
+      ctx.lineWidth = 3;
+      for (let y = 65; y <= 195; y += 22) {
+        ctx.beginPath(); ctx.moveTo(22, y); ctx.lineTo(42, y + 8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w - 22, y); ctx.lineTo(w - 42, y + 8); ctx.stroke();
+      }
+
+      const deltaT = Math.max(0, temp - 25);
+      const visualExpand = Math.min(28, length0 * (mat.alpha * 1e-6) * deltaT * 18);
+
+      const barW = 140 + visualExpand;
+      const barH = 24;
+      const barX = (w - barW) / 2;
+      const barY = 120;
+
+      ctx.fillStyle = exceeded ? '#ef4444' : mat.color;
+      ctx.strokeStyle = exceeded ? '#fca5a5' : '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, barH, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      const scaleX = 30;
+      const scaleY = 245;
+      const scaleW = w - 60;
+      const scaleH = 14;
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(scaleX, scaleY, scaleW, scaleH);
+
+      const fillW = Math.min(scaleW, (temp / 900) * scaleW);
+      ctx.fillStyle = exceeded ? '#ef4444' : '#f97316';
+      ctx.fillRect(scaleX, scaleY, fillW, scaleH);
+
+      const limitX = scaleX + Math.min(scaleW, (mat.maxTemp / 900) * scaleW);
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(limitX, scaleY - 6);
+      ctx.lineTo(limitX, scaleY + scaleH + 6);
+      ctx.stroke();
+
+      ctx.fillStyle = '#34d399';
+      ctx.font = 'bold 10px Cairo';
+      ctx.textAlign = 'center';
+      ctx.fillText(`حد المادة: ${mat.maxTemp}°C`, limitX, scaleY - 10);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 11px Cairo';
+      ctx.fillText(`الحرارة الحالية: ${Math.round(temp)}°C`, w / 2, 285);
+    }
+
+    function renderThermalBars() {
+      const container = document.getElementById('thermal-all-bars');
+      const selectedId = document.getElementById('thermal-material').value;
+      const sorted = [...materialsDB].sort((a, b) => b.maxTemp - a.maxTemp);
+
+      container.innerHTML = sorted.map(m => {
+        const pct = Math.min(100, Math.round((m.maxTemp / 900) * 100));
+        const isCurrent = m.id === selectedId;
+        return `
+          <div onclick="sendToThermal('${m.id}')" class="cursor-pointer p-2 rounded-lg border ${isCurrent ? 'border-orange-500 bg-orange-50/60' : 'border-slate-100 hover:bg-slate-50'} transition">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-bold text-slate-800 truncate max-w-[190px]">${m.name}</span>
+              <span class="font-extrabold text-orange-600">${m.maxTemp}°C</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-l from-orange-500 to-amber-400 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 6. DATABASE & COMPARISON TABLE ====================
+    function renderDatabase() {
+      const search = document.getElementById('search-input').value.toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+
+      const filtered = materialsDB.filter(m => {
+        const matchesCat = cat === 'all' || m.category === cat;
+        const matchesSearch = m.name.toLowerCase().includes(search) || m.applications.toLowerCase().includes(search);
+        return matchesCat && matchesSearch;
+      });
+
+      const grid = document.getElementById('database-grid');
+      grid.innerHTML = filtered.map(mat => {
+        const isSelected = comparedIds.includes(mat.id);
+        return `
+          <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-600 rounded">${mat.category}</span>
+                <div class="flex gap-1.5">
+                  <button onclick="sendToLab('${mat.id}')" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="فحص ميكانيكي">🔬</button>
+                  <button onclick="sendToThermal('${mat.id}')" class="text-xs font-bold px-2 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 transition" title="فحص حراري">🔥</button>
+                  <button onclick="toggleCompare('${mat.id}')" class="text-xs font-bold px-2.5 py-1 rounded-lg transition ${isSelected ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600 hover:bg-blue-100'}">
+                    ${isSelected ? '✓ مقارنة' : '+ قارن'}
+                  </button>
+                </div>
+              </div>
+              <h4 class="font-bold text-slate-900 mb-3 text-sm">${mat.name}</h4>
+              <div class="text-xs space-y-1.5 text-slate-600 mb-3">
+                <div class="flex justify-between"><span>مقاومة الشد (Tensile):</span><strong class="text-slate-800">${mat.tensile} MPa</strong></div>
+                <div class="flex justify-between"><span>حد الكلال (Fatigue Limit):</span><strong class="text-slate-800">${mat.fatigueLimit} MPa</strong></div>
+                <div class="flex justify-between"><span>الكثافة (Density):</span><strong class="text-slate-800">${mat.density} g/cm³</strong></div>
+                <div class="flex justify-between"><span>التوصيلية الكهربائية:</span><strong class="text-slate-800">${mat.conductivity === 0 ? 'عازل' : mat.conductivity + '% IACS'}</strong></div>
+                <div class="flex justify-between"><span>أقصى حرارة تشغيل:</span><strong class="text-orange-600">${mat.maxTemp}°C</strong></div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 border-t pt-2">${mat.applications}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCompare(id) {
+      if (comparedIds.includes(id)) {
+        comparedIds = comparedIds.filter(item => item !== id);
+      } else {
+        if (comparedIds.length >= 3) {
+          alert('يمكنك مقارنة 3 مواد كحد أقصى في نفس الوقت.');
+          return;
+        }
+        comparedIds.push(id);
+      }
+      renderDatabase();
+      renderComparisonTable();
+    }
+
+    function clearComparison() {
+      comparedIds = [];
+      renderDatabase();
+      renderComparisonTable();
+    }
+
+    function renderComparisonTable() {
+      const container = document.getElementById('comparison-container');
+      const table = document.getElementById('comparison-table');
+
+      if (comparedIds.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      const selectedMats = comparedIds.map(id => materialsDB.find(m => m.id === id));
+
+      const maxTensile = Math.max(...selectedMats.map(m => m.tensile));
+      const minDensity = Math.min(...selectedMats.map(m => m.density));
+      const maxTemp = Math.max(...selectedMats.map(m => m.maxTemp));
+      const maxFatigue = Math.max(...selectedMats.map(m => m.fatigueLimit));
+
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-slate-100 text-slate-700">
+            <th class="p-3 border">الخاصية الهندسية</th>
+            ${selectedMats.map(m => `<th class="p-3 border font-bold text-blue-900">${m.name}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-3 border font-semibold">مقاومة الشد (Tensile)</td>
+            ${selectedMats.map(m => `<td class="p-3 border ${m.tensile === maxTensile ? 'bg-emerald-50 font-bold text-emerald-700' : ''}">${m.tensile} MPa</td>`).join('')}
+          </tr>
+          <tr>
+            <td class="p-3 border font-semibold">حد الكلال (Fatigue Limit)</td>
+            ${selectedMats.map(m => `<td class="p-3 border ${m.fatigueLimit === maxFatigue ? 'bg-emerald-50 font-bold text-emerald-700' : ''}">${m.fatigueLimit} MPa</td>`).join('')}
+          </tr>
+          <tr>
+            <td class="p-3 border font-semibold">الكثافة (الأخف أفضل)</td>
+            ${selectedMats.map(m => `<td class="p-3 border ${m.density === minDensity ? 'bg-emerald-50 font-bold text-emerald-700' : ''}">${m.density} g/cm³</td>`).join('')}
+          </tr>
+          <tr>
+            <td class="p-3 border font-semibold">التوصيلية الكهربائية</td>
+            ${selectedMats.map(m => `<td class="p-3 border">${m.conductivity === 0 ? 'عازل كهربائي' : m.conductivity + '% IACS'}</td>`).join('')}
+          </tr>
+          <tr>
+            <td class="p-3 border font-semibold">أقصى درجة حرارة</td>
+            ${selectedMats.map(m => `<td class="p-3 border ${m.maxTemp === maxTemp ? 'bg-orange-50 font-bold text-orange-700' : ''}">${m.maxTemp}°C</td>`).join('')}
+          </tr>
+        </tbody>
+      `;
+    }
+
+    // ==================== INITIALIZE ====================
+    initSelects();
+    recommendMaterials();
+  </script>
+</body>
+</html>
